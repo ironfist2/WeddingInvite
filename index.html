@@ -42,12 +42,13 @@
         
 
         <!-- ==================== WELCOME / ENVELOPE OVERLAY ==================== -->
-        <audio id="weiAudio" loop="">
+        <audio id="weiAudio" loop="" preload="none">
+            <source src="audio/MangalRang.m4a" type="audio/mp4">
             <source src="audio/MangalRang.mp3" type="audio/mpeg">
         </audio>
 
         <div id="weiOverlay">
-            <img id="weiImg" src="image/welcome-bg.webp" alt="Open your invitation" draggable="false">
+            <img id="weiImg" src="image/welcome-bg.webp" alt="Open your invitation" draggable="false" fetchpriority="high">
             <div id="weiTapWrap">
                 <div class="wei-chevron"></div>
                 <div id="weiTapLabel">Tap to open</div>
@@ -57,7 +58,7 @@
         <canvas id="weiSparkle" aria-hidden="true" width="3420" height="1822"></canvas>
 
         <div id="weiVideoWrap" class="">
-            <video id="weiVideo" src="video/welcome-bg.mp4" muted="" playsinline="" preload="auto"></video>
+            <video id="weiVideo" src="video/welcome-bg.mp4" muted="" playsinline="" preload="none"></video>
         </div>
 
         <script src="js/03.js"></script>
@@ -125,7 +126,7 @@
 
             <div class="ss-el ss-hero-quote ss-fadein ss-in-view">
                 <div class="ss-atom">
-                    <img class="ss-hero-logo" src="image/logo.png" alt="Prakhar &amp; Arunima wedding monogram" draggable="false">
+                    <img class="ss-hero-logo" src="image/logo-small.png" alt="Prakhar &amp; Arunima wedding monogram" draggable="false" decoding="async">
                 </div>
             </div>
 
@@ -147,7 +148,7 @@
         <div id="ssSaveDate" class="">
             <h2 class="ss-sd-title">Mark your calendar</h2>
             <div id="ssRevealWrap" class="">
-                <video id="ssRevealVideo" src="video/reveal-card.mp4" poster="image/reveal-card-first.webp" muted="" playsinline="" preload="auto" draggable="false" aria-label="Swipe to unroll the paper and reveal the wedding date"></video>
+                <video id="ssRevealVideo" src="video/reveal-card.mp4" poster="image/reveal-card-first.webp" muted="" playsinline="" preload="metadata" draggable="false" aria-label="Swipe to unroll the paper and reveal the wedding date"></video>
                 <!-- masked: revealed by the swipe with the sharp edge -->
                 <div class="ss-sd-under">
                     <div class="ss-sd-full">22 FEB 2027</div>
@@ -270,7 +271,7 @@
             </div>
 
             <div class="ss-cp-card ss-x-fade ss-in-view">
-                <div class="ss-cp-photo"><img src="image/groom.jpeg" width="560" height="700" alt="Arunima" loading="lazy"></div>
+                <div class="ss-cp-photo"><img src="image/groom.jpeg" width="560" height="700" alt="Arunima" loading="lazy" decoding="async"></div>
                 <p class="ss-cp-role">The Groom</p>
                 <h3 class="ss-cp-name">Prakhar</h3>
                 <p class="ss-cp-text">Codes for a living, oldest of three, and still brags a little about the two years he spent in London pretending he was a European local. Quiet around strangers, pure goofball once he’s comfortable.</p>
@@ -279,7 +280,7 @@
             <div class="ss-cp-amp" aria-hidden="true">&amp;</div>
 
             <div class="ss-cp-card ss-x-fade ss-in-view">
-                <div class="ss-cp-photo"><img src="image/bride.webp" width="560" height="700" alt="Prakhar" loading="lazy"></div>
+                <div class="ss-cp-photo"><img src="image/bride.webp" width="560" height="700" alt="Prakhar" loading="lazy" decoding="async"></div>
                 <p class="ss-cp-role">The Bride</p>
                 <h3 class="ss-cp-name">Arunima</h3>
                 <p class="ss-cp-text">Spends her days talking to clients from every corner of the world, eats ridiculously healthy, and treats green tea like a personality trait - zero sugar, zero coffee, ever. The youngest of two sisters with the Northern Lights permanently at the top of her bucket list.</p>
@@ -292,7 +293,7 @@
         <link rel="stylesheet" href="css/05.css">
         <section id="ssEvents">
             <div class="ss-ev-garland" aria-hidden="true">
-                <img src="image/garland.webp" alt="">
+                <img src="image/garland.webp" alt="" loading="lazy" decoding="async">
             </div>
 
             <div class="ss-ev-head">
@@ -303,7 +304,7 @@
 
             <div class="ss-ev-card ss-ev-card--flip ss-in-view">
                 <div class="ss-ev-art">
-                    <img src="image/reception.png" alt="Wedding reception illustration">
+                    <img src="image/reception-small.png" alt="Wedding reception illustration" loading="lazy" decoding="async">
                 </div>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Ring Ceremony</h3>
@@ -315,7 +316,7 @@
 
             <div class="ss-ev-card ss-in-view">
                 <div class="ss-ev-art">
-                    <img src="image/haldi.webp" alt="Haldi ceremony illustration">
+                    <img src="image/haldi.webp" alt="Haldi ceremony illustration" loading="lazy" decoding="async">
                 </div>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Haldi</h3>
@@ -327,7 +328,7 @@
 
             <!-- <div class="ss-ev-card ss-ev-card--flip ss-in-view">
                 <div class="ss-ev-art">
-                    <img src="image/mehendi.webp" alt="Mehendi ceremony illustration">
+                    <img src="image/mehendi.webp" alt="Mehendi ceremony illustration" loading="lazy" decoding="async">
                 </div>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Mehendi</h3>
@@ -339,7 +340,7 @@
 
             <!-- <div class="ss-ev-card ss-in-view">
                 <div class="ss-ev-art">
-                    <img src="image/sangeet.webp" alt="Sangeet night illustration">
+                    <img src="image/sangeet.webp" alt="Sangeet night illustration" loading="lazy" decoding="async">
                 </div>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Sangeet</h3>
@@ -351,7 +352,7 @@
 
             <!-- <div class="ss-ev-card ss-ev-card--flip ss-in-view">
                 <div class="ss-ev-art">
-                    <img src="image/paath-muhurat.webp" alt="Paath Muhurat illustration">
+                    <img src="image/paath-muhurat.webp" alt="Paath Muhurat illustration" loading="lazy" decoding="async">
                 </div>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Paath Muhurat</h3>
@@ -363,7 +364,7 @@
 
             <!-- <div class="ss-ev-card ss-in-view">
                 <div class="ss-ev-art">
-                    <img src="image/carnival.webp" alt="Carnival illustration">
+                    <img src="image/carnival.webp" alt="Carnival illustration" loading="lazy" decoding="async">
                 </div>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Carnival</h3>
@@ -375,7 +376,7 @@
 
             <div class="ss-ev-card ss-ev-card--flip ss-in-view">
                 <div class="ss-ev-art">
-                    <img src="image/baraat-swagat.webp" alt="Baraat Swagat illustration">
+                    <img src="image/baraat-swagat.webp" alt="Baraat Swagat illustration" loading="lazy" decoding="async">
                 </div>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Baraat Swagat</h3>
@@ -387,7 +388,7 @@
 
             <div class="ss-ev-card ss-in-view">
                 <div class="ss-ev-art">
-                    <img src="image/wedding.webp" alt="Wedding ceremony illustration">
+                    <img src="image/wedding.webp" alt="Wedding ceremony illustration" loading="lazy" decoding="async">
                 </div>
                 <div class="ss-ev-info">
                     <h3 class="ss-ev-name">Phere</h3>
@@ -483,10 +484,10 @@
             <div class="ss-ga-stack">
                 <div class="ss-ga-stage" id="ssGalleryStage" tabindex="0" role="group" aria-label="Photo gallery. Swipe left or right, or use the arrow keys, to change the photo." aria-describedby="ssGalleryHint">
                     <figure class="ss-ga-card ss-ga-card--back" data-photo="2">
-                        <img src="image/gallery-ordinary.jpeg" alt="Prakhar and Arunima" draggable="false">
+                        <img src="image/gallery-ordinary.jpeg" alt="Prakhar and Arunima" draggable="false" loading="lazy" decoding="async">
                     </figure>
                     <figure class="ss-ga-card ss-ga-card--front" data-photo="1">
-                        <img src="image/gallery-1.png" alt="Prakhar and Arunima" draggable="false">
+                        <img src="image/gallery-1-small.png" alt="Prakhar and Arunima" draggable="false" loading="lazy" decoding="async">
                     </figure>
                 </div>
                 <img class="ss-ga-seal" src="image/wax-seal.webp?v=2" alt="" aria-hidden="true">
@@ -570,7 +571,7 @@
 
 
         <footer id="ssFooter" class="ss-band-maroon ss-band-maroon--tear-top">
-            <img class="ss-ft-logo" src="image/logo.png" width="926" height="674" alt="Prakhar &amp; Arunima wedding monogram" loading="lazy">
+            <img class="ss-ft-logo" src="image/logo-small.png" width="460" height="460" alt="Prakhar &amp; Arunima wedding monogram" loading="lazy" decoding="async">
             <div class="ss-ft-orn" aria-hidden="true"><i></i><span></span><i></i></div>
             <p class="ss-ft-bless">With Love,</p>
             <p class="ss-ft-names">Prakhar <b>&amp;</b> Arunima</p>

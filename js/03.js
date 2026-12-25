@@ -3,15 +3,13 @@
                 if (!loader) { document.body.classList.add('wei-ready'); return; }
                 var bar   = loader.querySelector('.wl-bar span');
                 var img   = document.getElementById('weiImg');
-                var video = document.getElementById('weiVideo');
-
-                /* what the first tap depends on, and how much of the bar each
-                   one is worth. The still is the most visible, the film is what
-                   a tap starts, the fonts set the "Tap to open" label. */
-                var need = { still: 0.30, film: 0.30, card: 0.30, fonts: 0.10 };
+                     /* Only wait for what is visible before the guest taps. Videos
+                         load on demand so a slow connection can show the invitation
+                         still without first downloading every animation. */
+                     var need = { still: 0.80, fonts: 0.20 };
                 var have = {};
-                var MIN_MS = 900;     /* long enough to read, never a flash */
-                var MAX_MS = 11000;   /* a slow phone still gets in */
+                     var MIN_MS = 450;
+                     var MAX_MS = 5000;
                 var t0 = Date.now();
                 var shown = 0.04, finishing = false, gone = false;
 
@@ -27,56 +25,6 @@
                 else {
                     img.addEventListener('load',  function() { got('still'); }, { once: true });
                     img.addEventListener('error', function() { got('still'); }, { once: true });
-                }
-
-                /* the film: buffered far enough to play straight through. It
-                   runs at ~3 Mbps, so "can start" is not enough on slow data —
-                   it would start and then freeze on its opening frames. */
-                function filmReady() {
-                    if (video.readyState >= 4) got('film');
-
-                    /* the rest of the page's media waits for the WHOLE film, not
-                       just a playable start: "can play through" is the browser's
-                       estimate at today's bandwidth, and opening the gate splits
-                       that bandwidth again mid-film */
-                    var b = video.buffered;
-                    if (video.duration && b.length &&
-                        b.end(b.length - 1) >= video.duration - 0.15) {
-                        if (window.ssMedia) window.ssMedia.release();
-                    }
-                }
-                filmReady();
-                ['canplaythrough', 'progress', 'loadeddata'].forEach(function(ev) {
-                    video.addEventListener(ev, filmReady);
-                });
-                video.addEventListener('error', function() {
-                    got('film');
-                    if (window.ssMedia) window.ssMedia.release();
-                }, { once: true });
-
-                /* the swipe-to-reveal card's video. It is scrubbed by the finger,
-                   so it needs to be fully downloaded, not just playable — every
-                   part of it must be there to jump to. The card sits far down the
-                   page, so look for it once the page has been parsed. */
-                function hookCard() {
-                    var cv = document.getElementById('ssRevealVideo');
-                    if (!cv) { got('card'); return; }
-                    function cardReady() {
-                        var b = cv.buffered;
-                        if (cv.duration && b.length && b.end(b.length - 1) >= cv.duration - 0.15) {
-                            got('card');
-                        }
-                    }
-                    cardReady();
-                    ['progress', 'canplaythrough', 'loadeddata', 'suspend'].forEach(function(ev) {
-                        cv.addEventListener(ev, cardReady);
-                    });
-                    cv.addEventListener('error', function() { got('card'); }, { once: true });
-                }
-                if (document.readyState === 'loading') {
-                    document.addEventListener('DOMContentLoaded', hookCard);
-                } else {
-                    hookCard();
                 }
 
                 /* the fonts */

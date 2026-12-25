@@ -220,7 +220,6 @@
                 function openEnvelope() {
                     if (tapped) return;
                     tapped = true;
-                    if (window.ssMedia) window.ssMedia.release();
                     /* music has to start inside the tap itself */
                     audio.volume = 1;
                     var ap0 = audio.play();
@@ -335,6 +334,9 @@
 
                 function endSequence() {
                     document.body.classList.add('wei-revealed');
+                    /* Let the opening film finish before starting downloads for
+                       the rest of the page, so media does not compete with it. */
+                    if (window.ssMedia) window.ssMedia.release();
                     /* the browser bars leave the envelope's maroon WITH the film.
                        iOS Safari tints its bars from a fixed layer at the screen's
                        edge, so the film's layer stops being fixed now (same place
@@ -398,6 +400,5 @@
 
                 video.addEventListener('error', endSequence);
                 setTimeout(function() { document.body.classList.add('wei-revealed'); document.documentElement.classList.add('ss-open'); if (window.ssPaintBars) window.ssPaintBars(); }, 30000);
-                video.load();
             }
             )();
