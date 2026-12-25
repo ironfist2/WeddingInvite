@@ -152,6 +152,7 @@
                     /* offsets just shrank by dir, so the same on-screen frame is
                        shift = carried + dir; glide carries it home to zero */
                     glide(carried + dir);
+                    startAuto();
                 }
 
                 function jump(i) {
@@ -160,6 +161,7 @@
                     current = i;
                     swapInfo();
                     glide(d);   /* arrive from the side it was on */
+                    startAuto();
                 }
 
                 /* ---------- drag / swipe ---------- */
@@ -167,7 +169,27 @@
                 var axis = null;      /* null = undecided, 'x' = ours, 'y' = the page scrolls */
                 var touching = false;
 
+                /* ---------- automatic carousel ---------- */
+                var autoTimer = null;
+                var autoDelay = 2500;
+
+                function stopAuto() {
+                    if (autoTimer) {
+                        clearInterval(autoTimer);
+                        autoTimer = null;
+                    }
+                }
+
+                function startAuto() {
+                    stopAuto();
+                    if (reduceMotion || document.hidden) return;
+                    autoTimer = setInterval(function() {
+                        go(1);
+                    }, autoDelay);
+                }
+
                 function down(e) {
+                    stopAuto();
                     if (e.button !== undefined && e.button !== 0) return;
                     if (raf) { cancelAnimationFrame(raf); raf = null; layoutU(0); }
                     dragging = true;
@@ -232,7 +254,13 @@
                     else glide(dx / step());   /* not far enough — spring back */
                     axis = null;
                     dx = 0;
+                    startAuto();
                 }
+
+                stage.addEventListener('mouseenter', stopAuto);
+                stage.addEventListener('mouseleave', startAuto);
+                stage.addEventListener('focusin', stopAuto);
+                stage.addEventListener('focusout', startAuto);
 
                 /* pointermove can't cancel a scroll on its own — this can */
                 stage.addEventListener('touchmove', function(e) {
@@ -285,6 +313,21 @@
                 });
 
                 window.addEventListener('resize', function() { layout(); });
+
+                document.addEventListener('visibilitychange', function() {
+                    if (document.hidden) stopAuto();
+                    else startAuto();
+                });
+
+                if ('IntersectionObserver' in window) {
+                    var autoIo = new IntersectionObserver(function(entries) {
+                        if (entries[0].isIntersecting) startAuto();
+                        else stopAuto();
+                    }, { threshold: 0.35 });
+                    autoIo.observe(stage);
+                } else {
+                    startAuto();
+                }
 
                 paintInfo();
                 layoutU(0);

@@ -74,9 +74,15 @@
                         wishes: (form.querySelector('#ssRsWish') || { value: '' }).value.trim()
                     };
 
-                    /* wa.me requires the recipient in international format,
-                       with digits only (no leading +, spaces, or punctuation). */
-                    var WHATSAPP_NUMBER = '918009792690';
+                    /* wa.me requires an international number with digits only. */
+                    var sideMeta = document.querySelector('meta[name="invite-side"]');
+                    var side = sideMeta ? sideMeta.content : 'bride';
+                    var whatsappNumbers = (window.WEDDING_INVITE_CONFIG || {}).whatsappNumbers || {};
+                    var WHATSAPP_NUMBER = whatsappNumbers[side] || '';
+                    if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+                        window.alert('The WhatsApp RSVP number for the ' + side + '-side invitation has not been configured yet.');
+                        return;
+                    }
                     var message = [
                         'Wedding RSVP — Prakhar & Arunima',
                         '',

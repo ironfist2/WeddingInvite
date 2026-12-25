@@ -518,7 +518,7 @@
                     });
                 }
 
-                /* auto-reveal if the card has been on screen for 5s without being swiped */
+                /* auto-reveal if the card has been on screen for 2s without being swiped */
                 var autoTimer = null;
                 function autoReveal() {
                     if (revealed) return;
@@ -532,7 +532,7 @@
                 if (window.IntersectionObserver) {
                     new IntersectionObserver(function(entries) {
                         clearTimeout(autoTimer);
-                        if (entries[0].isIntersecting && !revealed) autoTimer = setTimeout(autoReveal, 5000);
+                        if (entries[0].isIntersecting && !revealed) autoTimer = setTimeout(autoReveal, 2000);
                     }, { threshold: 0.6 }).observe(wrap);
                 }
 
@@ -547,6 +547,12 @@
                         };
                         var start = new Date(2027, 1, 22, 20, 0, 0);
                         var end = new Date(2027, 1, 22, 23, 59, 0);
+                        var canonicalLink = document.querySelector('link[rel="canonical"]');
+                        var inviteUrl = canonicalLink && canonicalLink.href
+                            ? canonicalLink.href
+                            : window.location.href;
+                        var coupleNamesMeta = document.querySelector('meta[name="invite-couple-names"]');
+                        var coupleNames = coupleNamesMeta ? coupleNamesMeta.content : 'Prakhar and Arunima';
                         var ics = [
                             'BEGIN:VCALENDAR',
                             'VERSION:2.0',
@@ -557,13 +563,13 @@
                             'DTSTAMP:' + fmt(new Date()),
                             'DTSTART:' + fmt(start),
                             'DTEND:' + fmt(end),
-                            'SUMMARY:Prakhar weds Arunima',
-                            'DESCRIPTION:Wedding celebrations of Prakhar and Arunima. https://mandapamtwo.inviainvites.com',
+                            'SUMMARY:' + document.title,
+                            'DESCRIPTION:Wedding celebrations of ' + coupleNames + '. ' + inviteUrl,
                             'LOCATION:Hotel BP Emerald\\, Mathura',
                             'BEGIN:VALARM',
                             'TRIGGER:-P1D',
                             'ACTION:DISPLAY',
-                            'DESCRIPTION:Prakhar weds Arunima - tomorrow',
+                            'DESCRIPTION:' + document.title + ' - tomorrow',
                             'END:VALARM',
                             'END:VEVENT',
                             'END:VCALENDAR'
@@ -573,7 +579,7 @@
                             var url = URL.createObjectURL(blob);
                             var a = document.createElement('a');
                             a.href = url;
-                            a.download = 'Prakhar-weds-Arunima.ics';
+                            a.download = document.title.trim().replace(/\s+/g, '-') + '.ics';
                             document.body.appendChild(a);
                             a.click();
                             document.body.removeChild(a);

@@ -1,8 +1,9 @@
 {
-  "name": "Prakhar weds Arunima",
-  "short_name": "Prakhar & Arunima",
+  "name": "Arunima weds Prakhar",
+  "short_name": "Arunima & Prakhar",
   "theme_color": "#5a1322",
   "background_color": "#5a1322",
   "display": "standalone",
-  "start_url": "./"
+  "start_url": "../",
+  "scope": "../"
 }
