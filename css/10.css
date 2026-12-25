@@ -1,0 +1,179 @@
+#ssGallery {
+                position: relative;
+                overflow: hidden;
+                padding: 70px 18px 110px;
+                background: radial-gradient(circle at 50% 52%, rgba(181, 135, 73, 0.11), transparent 37%), #f9f0e0;
+                text-align: center;
+            }
+
+            #ssGallery .ss-ga-eyebrow {
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: 12px;
+                letter-spacing: 0.34em;
+                text-indent: 0.34em;
+                text-transform: uppercase;
+                color: #9a7442;
+            }
+
+            #ssGallery .ss-ga-title {
+                margin-top: 10px;
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-size: clamp(45.5px, 8.64vw, 69px);
+                font-weight: 500;
+                line-height: 1;
+                color: #704518;
+            }
+
+            #ssGallery .ss-ga-instruction {
+                margin: 12px auto 12px;
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-size: 19.5px;
+                font-style: italic;
+                color: #765b43;
+            }
+
+            /* swipe cue: a fingertip gliding left and right between two arrows */
+            #ssGallery .ss-ga-swipe {
+                display: block;
+                width: 132px;
+                height: 30px;
+                margin: 0 auto 54px;
+                overflow: visible;
+                transition: opacity 0.6s ease;
+            }
+
+            #ssGallery .ss-ga-swipe.is-done { opacity: 0; }
+
+            #ssGallery .ss-ga-swipe g {
+                fill: none;
+                stroke: rgba(166, 125, 43, 0.85);
+                stroke-width: 1.5;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            #ssGallery .ss-ga-swipe .ss-sw-dot  { fill: rgba(166, 125, 43, 0.9); stroke: none; }
+            #ssGallery .ss-sw-ring { opacity: 0.5; }
+
+            #ssGallery .ss-sw-touch { animation: ssSwGlide 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+
+            @keyframes ssSwGlide {
+                0%, 100% { transform: translateX(-24px); }
+                50%      { transform: translateX(24px); }
+            }
+
+            #ssGallery .ss-sw-l path,
+            #ssGallery .ss-sw-r path { opacity: 0.25; animation: ssSwPulse 2.6s ease-in-out infinite; }
+            #ssGallery .ss-sw-l path:nth-child(2) { animation-delay: 0.12s; }
+            #ssGallery .ss-sw-r path { animation-name: ssSwPulseR; }
+            #ssGallery .ss-sw-r path:nth-child(2) { animation-delay: 0.12s; }
+
+            /* each side lights up as the fingertip travels towards it */
+            @keyframes ssSwPulse  { 0%, 8%, 100% { opacity: 1; } 35%, 75% { opacity: 0.25; } }
+            @keyframes ssSwPulseR { 0%, 25%, 100% { opacity: 0.25; } 50%, 58% { opacity: 1; } }
+
+            @media (prefers-reduced-motion: reduce) {
+                #ssGallery .ss-sw-touch,
+                #ssGallery .ss-sw-l path,
+                #ssGallery .ss-sw-r path { animation: none; opacity: 0.8; transform: none; }
+            }
+
+            #ssGallery .ss-ga-stack {
+                position: relative;
+                width: min(500px, 86vw);
+                aspect-ratio: 1000 / 1294;      /* photo-frame.webp */
+                margin: 0 auto;
+            }
+
+            #ssGallery .ss-ga-seal {
+                position: absolute;
+                top: -51px;
+                left: 50%;
+                z-index: 10;
+                display: block;
+                width: clamp(102px, 26vw, 142px);
+                transform: translateX(-50%) rotate(-4deg);
+                filter: drop-shadow(0 10px 12px rgba(72, 24, 26, 0.3));
+                pointer-events: none;
+            }
+
+            #ssGallery .ss-ga-stage {
+                position: absolute;
+                inset: 0;
+                touch-action: pan-y;
+                user-select: none;
+                -webkit-user-select: none;
+                outline: none;
+            }
+
+            /* each card is an ivory sheet torn on all four sides (the same
+               photo-frame.webp as ritika-weds-shaunak), the photo mounted on it */
+            #ssGallery .ss-ga-card {
+                position: absolute;
+                inset: 0;
+                margin: 0;
+                background: url('/image/photo-frame.webp') center / 100% 100% no-repeat;
+                will-change: transform, opacity;
+                filter: drop-shadow(0 1px 1px rgba(73, 45, 23, 0.16)) drop-shadow(0 20px 22px rgba(73, 45, 23, 0.2));
+                transform-origin: 50% 15%;
+            }
+
+            /* the frame's photo window: 880 x 1174 inside 1000 x 1294 */
+            #ssGallery .ss-ga-card img {
+                position: absolute;
+                top: 4.637%;
+                left: 6%;
+                display: block;
+                width: 88%;
+                height: 90.726%;
+                object-fit: cover;
+                object-position: center 35%;
+                box-shadow: 0 0 0 1px rgba(73, 45, 23, 0.07);
+                pointer-events: none;
+                -webkit-user-drag: none;
+            }
+
+            #ssGallery .ss-ga-card--back {
+                z-index: 1;
+                transform: rotate(var(--back-rotate, 2.6deg)) scale(var(--back-scale, 0.965));
+                transition: transform 0.72s cubic-bezier(0.22, 0.72, 0.22, 1);
+            }
+
+            #ssGallery .ss-ga-card--front {
+                z-index: 2;
+                cursor: grab;
+                transform: translate3d(var(--drag-x, 0px), 0, 0) rotate(var(--drag-rotate, -1.4deg)) scale(var(--drag-scale, 1));
+                transition: transform 0.72s cubic-bezier(0.22, 0.72, 0.22, 1), opacity 0.5s ease;
+            }
+
+            #ssGallery .ss-ga-card--front.is-dragging {
+                cursor: grabbing;
+                transition: none;
+            }
+
+            #ssGallery .ss-ga-card--front.is-exiting {
+                opacity: 0;
+                transform: translate3d(var(--exit-x), 3%, 0) rotate(var(--exit-rotate)) scale(0.88);
+                transition: transform 0.72s cubic-bezier(0.32, 0.02, 0.24, 1), opacity 0.48s 0.12s ease;
+            }
+
+            #ssGallery .ss-ga-card.is-resetting { transition: none !important; }
+
+            /* one line under each photo (added) */
+            #ssGallery .ss-ga-caption {
+                margin: 26px auto 0;
+                max-width: 420px;
+                min-height: 1.4em;
+                text-align: center;
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-style: italic;
+                font-weight: 500;
+                font-size: 24px;
+                line-height: 1.35;
+                color: #8a6b4f;
+                transition: opacity 0.4s ease;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                #ssGallery .ss-ga-card { transition-duration: 0.01ms !important; }
+            }

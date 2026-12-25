@@ -1,0 +1,417 @@
+#ssSaveDate {
+                background: #f9f0e0;
+                padding: 56px 20px 68px;
+                text-align: center;
+                overflow: hidden;
+                position: relative;
+            }
+
+            #ssSaveDate .ss-sd-eyebrow {
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: 14px;
+                letter-spacing: 0.30em;
+                text-transform: uppercase;
+                color: #8a6b4f;
+                margin: 0 0 10px;
+            }
+
+            #ssSaveDate .ss-sd-title {
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: clamp(18.5px, 6.05vw, 35.5px);
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                color: #a67d2b;
+                line-height: 1.4;
+                margin: 0 0 28px;
+            }
+
+            /* ---- the card: same footprint as the old scratch card, sized to the video ---- */
+            #ssRevealWrap {
+                position: relative;
+                width: 100%;
+                max-width: 420px;
+                margin: 0 auto;
+                aspect-ratio: 3 / 2;
+                border-radius: 16px;
+                overflow: hidden;
+                /* the film's first frame, painted under it: iOS and in-app
+                   browsers (WhatsApp, Instagram) draw nothing for a video until
+                   it is touched, so without this the card shows blank */
+                background: #fdf7ea url('/image/reveal-card-first.webp') center / cover no-repeat;
+                border: 1px solid rgba(166,125,43,0.32);
+                box-shadow: 0 10px 32px rgba(90,60,20,0.14), inset 0 0 0 1px rgba(255,255,255,0.35);
+                cursor: grab;
+                /* a vertical drag belongs to the page: the card is big, and a
+                   thumb resting on it must still be able to scroll. The first
+                   few pixels decide who owns the gesture; only once it is
+                   clearly sideways does the card take it (.ss-lockx). */
+                touch-action: pan-y;
+                user-select: none;
+                -webkit-user-select: none;
+                -webkit-user-drag: none;
+            }
+
+            #ssRevealWrap.ss-lockx { touch-action: none; }
+
+            @supports not (aspect-ratio: 3 / 2) {
+                #ssRevealWrap { height: 0; padding-bottom: 66.7%; }
+            }
+
+            #ssRevealWrap.ss-dragging {
+                cursor: grabbing;
+            }
+
+            /* ================= the two content layers =================
+               .ss-sd-under   masked — swipe-revealed with the sharp edge.
+                              Holds ONLY the date and the time.
+               .ss-sd-extras  unmasked — the day and the calendar CTA.
+                              Never touched by the swipe; fades in softly once
+                              the date is nearly out.
+               Both fill the card, and every line inside is absolutely placed
+               off a % of card height, so adding, removing or moving one line
+               can never shift any of the others.
+               ========================================================= */
+            #ssRevealWrap .ss-sd-under,
+            #ssRevealWrap .ss-sd-extras {
+                position: absolute;
+                inset: 0;
+                background: transparent;
+                z-index: 2;
+                pointer-events: none;
+            }
+
+            #ssRevealWrap .ss-sd-under {
+                /* ---- reveal geometry -------------------------------------------
+                   --ss-edge is written from JS on every frame: the point, as a %
+                   across the card, up to which the paper is lying flat. Everything
+                   left of it is visible, everything right of it is not.
+
+                   All the tuning lives in the CONFIG block in the script below.
+                   ---------------------------------------------------------------- */
+                --ss-edge: -100%;
+
+                /* two stops at the same position = a hard, clean cut (no feather) */
+                -webkit-mask-image: linear-gradient(to right,
+                    #000 0,
+                    #000 var(--ss-edge),
+                    transparent var(--ss-edge));
+                mask-image: linear-gradient(to right,
+                    #000 0,
+                    #000 var(--ss-edge),
+                    transparent var(--ss-edge));
+                -webkit-mask-size: 100% 100%;
+                mask-size: 100% 100%;
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
+            }
+
+            /* fully revealed: drop the mask (the edge is already at 100%, so
+               nothing visibly changes) */
+            #ssSaveDate.ss-revealed #ssRevealWrap .ss-sd-under {
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+
+            /* the unmasked layer: opacity is driven per-frame from JS, so the
+               day and the CTA feather in gently instead of being cut in */
+            #ssRevealWrap .ss-sd-extras {
+                --extras: 0;
+                opacity: var(--extras);
+            }
+
+            #ssSaveDate.ss-revealed #ssRevealWrap .ss-sd-extras {
+                pointer-events: auto;
+            }
+
+            /* ---- each line placed independently ---- */
+            #ssRevealWrap .ss-sd-day,
+            #ssRevealWrap .ss-sd-full,
+            #ssRevealWrap .ss-sd-time {
+                position: absolute;
+                left: 50%;
+                width: 100%;
+                padding: 0 10px;
+                margin: 0;
+                text-align: center;
+                transform: translate(-50%, -50%);
+            }
+
+            #ssRevealWrap .ss-sd-day  { top: 15%; }
+            #ssRevealWrap .ss-sd-full { top: 45.5%; }   /* unchanged from before */
+            #ssRevealWrap .ss-sd-time { top: 62%; }
+            /* date and venue sit a touch left of centre */
+            #ssRevealWrap .ss-sd-full,
+            #ssRevealWrap .ss-sd-time { left: 47%; }
+
+            #ssRevealWrap .ss-sd-day {
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: 18.5px;
+                letter-spacing: 0.28em;
+                text-indent: 0.28em;
+                text-transform: uppercase;
+                color: #b09263;
+            }
+
+            /* ---- engraved ivory: cut into the paper ----
+               Light falls from above, so the upper lip of the incision is in
+               shadow and the lower lip catches a faint highlight. */
+            #ssRevealWrap .ss-sd-full,
+            #ssRevealWrap .ss-sd-time {
+                color: #f0e6d1;
+                text-shadow:
+                    0 -1px 1px rgba(46, 6, 12, 0.72),
+                    0  1px 0   rgba(255, 251, 242, 0.20),
+                    0  2px 4px rgba(28, 4, 8, 0.5);
+            }
+
+            #ssRevealWrap .ss-sd-full {
+                font-family: 'Marcellus', Georgia, serif;
+                font-weight: 600;
+                font-size: 26px;
+                line-height: 1.1;
+                letter-spacing: 0.06em;
+                text-indent: 0.06em;
+                white-space: nowrap;
+            }
+
+            #ssRevealWrap .ss-sd-amp {
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-style: italic;
+                font-size: 0.9em;
+                letter-spacing: 0;
+            }
+
+            #ssRevealWrap .ss-sd-time {
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-style: italic;
+                font-size: 22.5px;
+                line-height: 1.2;
+                white-space: nowrap;
+            }
+
+            #ssRevealVideo {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                z-index: 1;
+                pointer-events: none;
+                -webkit-user-drag: none;
+            }
+
+            /* ---- hint: centred on the card, gesture above the label ----
+               Safe to sit dead centre: before the first swipe the date layer is
+               fully masked out and the extras layer is at zero opacity, so the
+               middle of the card is empty. */
+            #ssRevealHint {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                pointer-events: none;
+                z-index: 3;
+                transition: opacity 0.5s ease;
+            }
+
+            #ssRevealHint .ss-hint-label {
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: 14px;
+                font-weight: 700;
+                letter-spacing: 0.26em;
+                text-indent: 0.26em;
+                text-transform: uppercase;
+                color: rgba(104, 74, 38, 0.95);
+                white-space: nowrap;
+                text-shadow: 0 1px 0 rgba(255, 252, 244, 0.55);
+                animation: ssHintPulse 2.6s ease-in-out infinite;
+            }
+
+            @keyframes ssHintPulse {
+                0%, 100% { opacity: 0.62; letter-spacing: 0.26em; }
+                50%      { opacity: 1;    letter-spacing: 0.30em; }
+            }
+
+            /* ---- the swipe gesture ---- */
+            #ssRevealHint .ss-hint-gesture {
+                display: block;
+                width: 78px;
+                height: auto;
+                overflow: visible;
+            }
+
+            #ssRevealHint .ss-hint-gesture g {
+                fill: none;
+                stroke: rgba(112, 82, 44, 0.85);
+                stroke-width: 1.5;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            #ssRevealHint .ss-hint-ring { opacity: 0.5; }
+            #ssRevealHint .ss-hint-dot  { fill: rgba(112, 82, 44, 0.9); stroke: none; }
+
+            /* the touch point travels left to right, fading in and out */
+            #ssRevealHint .ss-hint-touch {
+                animation: ssHintSwipe 2.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+            }
+
+            @keyframes ssHintSwipe {
+                0%        { transform: translateX(0);    opacity: 0; }
+                14%       { transform: translateX(2px);  opacity: 1; }
+                68%       { transform: translateX(23px); opacity: 1; }
+                86%, 100% { transform: translateX(26px); opacity: 0; }
+            }
+
+            /* chevrons flick on just ahead of the travelling dot */
+            #ssRevealHint .ss-hint-chevrons path {
+                opacity: 0.28;
+                animation: ssHintChev 2.6s ease-in-out infinite;
+            }
+
+            #ssRevealHint .ss-hint-chevrons path:nth-child(2) { animation-delay: 0.18s; }
+
+            @keyframes ssHintChev {
+                0%, 42%, 100% { opacity: 0.24; }
+                64%           { opacity: 1; }
+            }
+
+            #ssSaveDate.ss-started #ssRevealHint,
+            #ssSaveDate.ss-revealed #ssRevealHint {
+                opacity: 0;
+                visibility: hidden;
+                animation: none;
+                transition: none;
+            }
+
+            /* ---- reveal-anyway fallback ---- */
+            #ssRevealBtn {
+                display: none;
+                margin: 22px auto 0;
+                padding: 9px 22px;
+                background: transparent;
+                border: 1px solid rgba(166,125,43,0.45);
+                border-radius: 20px;
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: 13px;
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                color: #a67d2b;
+                cursor: pointer;
+            }
+
+            #ssSaveDate.ss-offer-skip #ssRevealBtn { display: block; }
+            #ssSaveDate.ss-revealed #ssRevealBtn { display: none; }
+
+            /* ---- add-to-calendar CTA: appears with the revealed date ----
+               Absolutely positioned, so it sits OUTSIDE the flex column that
+               centres the date. It can appear, animate and disappear without
+               ever contributing height — the date holds exactly the same
+               position before, during and after the swipe. */
+            #ssCalBtn {
+                position: absolute;
+                left: 50%;
+                bottom: 5%;
+                transform: translateX(-50%);
+                margin: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 9px 20px;
+                background: transparent;
+                border: 1px solid rgba(166,125,43,0.45);
+                border-radius: 22px;
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: 12px;
+                letter-spacing: 0.18em;
+                text-indent: 0.18em;
+                text-transform: uppercase;
+                color: #a67d2b;
+                cursor: pointer;
+                white-space: nowrap;
+                pointer-events: none;
+                text-shadow: none;
+                transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease;
+            }
+
+            /* the button no longer animates itself in — it rides the .ss-sd-extras
+               layer's soft fade along with the day. Position and styling are
+               exactly as before; only what triggers its appearance changed. */
+            #ssSaveDate.ss-revealed #ssCalBtn {
+                pointer-events: auto;
+            }
+
+            #ssCalBtn:hover {
+                border-color: rgba(166,125,43,0.85);
+                background: rgba(166,125,43,0.06);
+                color: #8a6b4f;
+            }
+
+            #ssCalBtn svg {
+                width: 14px;
+                height: 14px;
+                flex: 0 0 auto;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 1.3;
+                margin-right: -3px;
+            }
+
+            @media screen and (max-width: 479px) {
+                #ssCalBtn { font-size: 9.5px; letter-spacing: 0.12em; text-indent: 0.12em; padding: 8px 15px; gap: 6px; }
+                #ssCalBtn svg { width: 12px; height: 12px; }
+            }
+
+            /* ---- chrysanthemum shower: full-screen, above everything ---- */
+            #ssPetals {
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                overflow: hidden;
+                z-index: 2147483000;
+                display: none;
+                contain: layout paint;
+            }
+
+            #ssPetals.ss-petals-on {
+                display: block;
+            }
+
+            #ssPetals img {
+                position: absolute;
+                top: -14vh;
+                display: block;
+                height: auto;
+                will-change: transform, opacity;
+                animation: ssPetalFall linear forwards;
+                /* the artwork is on transparent ground; a whisper of shadow keeps
+                   the blooms from looking pasted on over light sections */
+                filter: drop-shadow(0 3px 5px rgba(120, 60, 70, 0.18));
+            }
+
+            @keyframes ssPetalFall {
+                0%   { transform: translate3d(0,0,0) rotate(0deg);        opacity: 0; }
+                12%  { opacity: 1; }
+                85%  { opacity: 1; }
+                100% { transform: translate3d(var(--dx),125vh,0) rotate(var(--rot)); opacity: 0; }
+            }
+
+            @media screen and (max-width: 479px) {
+                #ssSaveDate { padding: 44px 16px 54px; }
+                #ssRevealWrap .ss-sd-day { font-size: 14px; letter-spacing: 0.14em; text-indent: 0.14em; }
+                #ssRevealWrap .ss-sd-full { font-size: clamp(17.5px, 5.8vw, 25px); letter-spacing: 0.06em; text-indent: 0.06em; }
+                #ssRevealWrap .ss-sd-time { font-size: clamp(14px, 4.75vw, 18.5px); padding: 0 6px; }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                #ssRevealHint { opacity: 0.85; }
+                #ssRevealHint .ss-hint-label,
+                #ssRevealHint .ss-hint-touch,
+                #ssRevealHint .ss-hint-chevrons path { animation: none; }
+                #ssRevealHint .ss-hint-chevrons path { opacity: 0.7; }
+            }

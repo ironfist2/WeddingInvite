@@ -1,0 +1,27 @@
+/* ---- dress code sits on maroon (as on ritika-weds-shaunak) ---- */
+            #ssDress { padding-top: 84px; padding-bottom: 92px; }
+            #ssDress.ss-band-maroon { background: linear-gradient(180deg, #641726 0%, #5A1322 40%, #4A0F1C 100%); }
+            #ssDress .ss-dc-l1          { color: #D8C3A4; }
+            #ssDress .ss-dc-l2          { color: #F9F0E0; }
+            #ssDress .ss-dc-orn i       { background: linear-gradient(to right, rgba(244,231,204,0), rgba(244,231,204,0.75)); }
+            #ssDress .ss-dc-orn i + i   { background: linear-gradient(to left,  rgba(244,231,204,0), rgba(244,231,204,0.75)); }
+            #ssDress .ss-dc-orn span    { background: #E4D4B8; }
+            #ssDcName .ss-dc-name       { color: #F4E9D6; }
+            #ssDcName .ss-dc-rule       { background: rgba(244,231,204,0.65); }
+            #ssDcInfo .ss-dc-line       { color: #E4D4B8; }
+            #ssDcInfo .ss-dc-theme {
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-style: italic;
+                font-weight: 600;
+                font-size: clamp(24px, 6.05vw, 32.5px);
+                line-height: 1.3;
+                color: #F4E9D6;
+                margin: 0 0 14px;
+            }
+            #ssDcInfo .ss-dc-line b     { color: #C8AE8E; }
+            #ssDcInfo .ss-dc-palette i  { box-shadow: 0 0 0 1px rgba(244,231,204,0.45), 0 2px 6px -2px rgba(28,4,8,0.6); }
+            #ssDcStage .ss-dc-card::after { display: none; }
+            #ssDress .ss-dc-arrow svg   { stroke: #F4E9D6; }
+            #ssDcDots button            { background: rgba(244,231,204,0.32); }
+            #ssDcDots button.is-on      { background: #F4E9D6; }
+            #ssDress .ss-dc-hint        { color: #D8C3A4; }

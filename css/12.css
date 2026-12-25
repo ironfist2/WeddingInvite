@@ -1,0 +1,85 @@
+#ssFooter {
+                padding: 82px 22px 96px;
+                text-align: center;
+                overflow: hidden;
+            }
+            #ssFooter .ss-ft-logo { display: block; width: clamp(130px, 38vw, 170px); height: auto; margin: 0 auto 18px; }
+            #ssFooter .ss-ft-orn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 22px; }
+            #ssFooter .ss-ft-orn i { display: block; width: 54px; height: 1px; background: rgba(244, 231, 204, 0.55); }
+            #ssFooter .ss-ft-orn span { width: 7px; height: 7px; border: 1px solid #E4D4B8; transform: rotate(45deg); }
+            #ssFooter .ss-ft-orn--sm { margin: 34px auto 18px; }
+            #ssFooter .ss-ft-orn--sm i { width: 34px; }
+            #ssFooter .ss-ft-orn--sm span { width: 5px; height: 5px; }
+            #ssFooter .ss-ft-bless {
+                margin: 0;
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-style: italic;
+                font-weight: 500;
+                font-size: clamp(22.5px, 5.62vw, 29px);
+                color: #E4D4B8;
+            }
+            #ssFooter .ss-ft-names {
+                margin: 10px 0 0;
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: clamp(22px, 7.2vw, 49.5px);
+                letter-spacing: 0.06em;
+                padding-left: 0.06em;
+                white-space: nowrap;
+                line-height: 1.15;
+                color: #F9F0E0;
+            }
+            #ssFooter .ss-ft-names b {
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-style: italic;
+                font-weight: 500;
+                letter-spacing: 0;
+                color: #E4D4B8;
+            }
+            #ssFooter .ss-ft-rule { width: 46px; height: 1px; margin: 24px auto 20px; background: rgba(244, 231, 204, 0.55); }
+            #ssFooter .ss-ft-when,
+            #ssFooter .ss-ft-label {
+                margin: 0;
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: clamp(12px, 3.13vw, 14px);
+                letter-spacing: 0.26em;
+                text-indent: 0.26em;
+                text-transform: uppercase;
+                color: #F4E9D6;
+            }
+            #ssFooter .ss-ft-label { color: #D8C3A4; font-size: 12px; margin-bottom: 10px; }
+            #ssFooter .ss-ft-where,
+            #ssFooter .ss-ft-text {
+                margin: 8px 0 0;
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-size: clamp(18.5px, 4.54vw, 21.5px);
+                line-height: 1.45;
+                color: #E4D4B8;
+            }
+            #ssFooter .ss-ft-text { margin: 0 auto; max-width: 420px; color: #F4E9D6; }
+            #ssFooter .ss-ft-text i { color: #D8C3A4; font-weight: 500; }
+            #ssFooter .ss-ft-big {
+                margin: 0;
+                font-family: 'Italiana', 'Cormorant Garamond', Georgia, serif;
+                font-size: 32.5px;
+                color: #F9F0E0;
+            }
+            #ssFooter a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(244,231,204,0.35); }
+            #ssFooter .ss-ft-close {
+                margin: 38px 0 0;
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-style: italic;
+                font-size: 16px;
+                color: rgba(228, 212, 184, 0.7);
+            }
+            #ssFooter .ss-ft-credit {
+                margin: 44px -22px 0;
+                padding: 18px 22px 0;
+                border-top: 1px solid rgba(244, 231, 204, 0.16);
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: 11.5px;
+                letter-spacing: 0.22em;
+                text-indent: 0.22em;
+                text-transform: uppercase;
+                color: rgba(228, 212, 184, 0.7);
+            }
+            #ssFooter .ss-ft-credit a { border-bottom: 0; color: #F4E9D6; }

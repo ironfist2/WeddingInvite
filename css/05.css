@@ -1,0 +1,293 @@
+#ssEvents {
+                position: relative;
+                background: #f9f0e0;
+                padding: 62px 20px 70px;
+                overflow: hidden;
+            }
+
+            /* ---- marigold garland: the join between countdown and events ---- */
+            #ssEvents .ss-ev-garland {
+                display: block;
+                width: calc(100% + 40px);
+                margin: -62px -20px 44px;
+                padding: 0;
+                line-height: 0;
+                pointer-events: none;
+            }
+
+            #ssEvents .ss-ev-garland img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-width: none;
+            }
+
+            #ssEvents .ss-ev-head {
+                text-align: center;
+                margin: 0 0 34px;
+            }
+
+            #ssEvents .ss-ev-l1 {
+                display: block;
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-style: italic;
+                font-weight: 500;
+                font-size: 29px;
+                letter-spacing: 0.01em;
+                color: #8a6b4f;
+                margin-bottom: 8px;
+            }
+
+            #ssEvents .ss-ev-l2 {
+                display: block;
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: 27px;
+                letter-spacing: 0.2em;
+                text-indent: 0.2em;
+                text-transform: uppercase;
+                color: #a67d2b;
+            }
+
+            #ssEvents .ss-ev-orn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin: 18px auto 0;
+                max-width: 180px;
+            }
+
+            #ssEvents .ss-ev-orn i {
+                display: block;
+                height: 1px;
+                flex: 1 1 auto;
+                background: linear-gradient(to right, rgba(200,171,109,0), rgba(200,171,109,0.8));
+            }
+
+            #ssEvents .ss-ev-orn i + i {
+                background: linear-gradient(to left, rgba(200,171,109,0), rgba(200,171,109,0.8));
+            }
+
+            #ssEvents .ss-ev-orn span {
+                width: 6px;
+                height: 6px;
+                transform: rotate(45deg);
+                background: #c8ab6d;
+                flex: 0 0 auto;
+            }
+
+            /* ---- one event: illustration left, details right, at every width ---- */
+            #ssEvents .ss-ev-card + .ss-ev-card {
+                margin-top: clamp(38px, 7vw, 78px);
+            }
+
+            #ssEvents .ss-ev-card {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: clamp(12px, 3.4vw, 40px);
+                max-width: 980px;
+                margin: 0 auto;
+                padding: 0 clamp(4px, 2vw, 24px);
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            #ssEvents .ss-ev-card.ss-in-view {
+                animation: ssEvIn 1.2s cubic-bezier(0.22,0.61,0.36,1) forwards;
+            }
+
+            #ssEvents .ss-ev-info {
+                max-width: 46%;
+            }
+
+            @keyframes ssEvIn {
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            #ssEvents .ss-ev-art {
+                flex: 0 1 clamp(190px, 58%, 560px);
+                min-width: 0;
+            }
+
+            /* space reserved for an event illustration still to come */
+            #ssEvents .ss-ev-placeholder {
+                width: 100%;
+                aspect-ratio: 1122 / 1402;
+                border: 1px dashed rgba(166,125,43,0.55);
+                border-radius: 6px;
+                background: rgba(255,250,240,0.55);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+            }
+
+            #ssEvents .ss-ev-placeholder span {
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: 12px;
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                line-height: 1.8;
+                color: rgba(166,125,43,0.75);
+            }
+
+            #ssEvents .ss-ev-art img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-width: 100%;
+            }
+
+            #ssEvents .ss-ev-info {
+                flex: 0 0 auto;
+                min-width: 0;
+                margin-left: auto;
+                margin-right: clamp(6px, 3.5vw, 56px);
+                text-align: left;
+            }
+
+            #ssEvents .ss-ev-name {
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: clamp(18.5px, 4.75vw, 35.5px);
+                letter-spacing: 0.13em;
+                text-indent: 0.13em;
+                text-transform: uppercase;
+                color: #a67d2b;
+                line-height: 1.25;
+                margin: 0;
+            }
+
+            #ssEvents .ss-ev-rule {
+                width: clamp(34px, 9vw, 60px);
+                height: 1px;
+                background: #c8ab6d;
+                opacity: 0.8;
+                margin: clamp(10px, 2.4vw, 18px) auto clamp(10px, 2.4vw, 16px) 0;
+            }
+
+            #ssEvents .ss-ev-date {
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-weight: 600;
+                font-size: clamp(14px, 3.67vw, 25px);
+                letter-spacing: 0.03em;
+                color: #6c513f;
+                line-height: 1.35;
+                margin: 0;
+            }
+
+            #ssEvents .ss-ev-time {
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-style: italic;
+                font-weight: 500;
+                font-size: clamp(13px, 3.35vw, 22.5px);
+                color: #8a6b4f;
+                line-height: 1.35;
+                margin: 5px 0 0;
+            }
+
+            /* the revealed date and time: Marcellus, whose figures sit on the
+               line (Cormorant's old-style numbers dip and rise) */
+            #ssEvents .ss-ev-date .ss-date-real,
+            #ssEvents .ss-ev-time .ss-date-real {
+                font-family: 'Marcellus', Georgia, serif;
+                font-style: normal;
+                letter-spacing: 0.02em;
+            }
+            #ssEvents .ss-ev-date .ss-date-real { font-size: 1.08em; color: #5e4433; }
+            #ssEvents .ss-ev-time .ss-date-real { font-size: 1.12em; color: #7a5c42; }
+
+            /* ---- venue ---- */
+            #ssEvents .ss-ev-venue-label {
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: clamp(9.5px, 2.27vw, 13px);
+                letter-spacing: 0.22em;
+                text-indent: 0.22em;
+                text-transform: uppercase;
+                color: #b09263;
+                margin: clamp(12px, 2.6vw, 20px) 0 clamp(4px, 1vw, 7px);
+            }
+
+            #ssEvents .ss-ev-venue {
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-weight: 600;
+                font-size: clamp(13px, 3.46vw, 22.5px);
+                color: #6c513f;
+                line-height: 1.4;
+                margin: 0;
+            }
+
+            #ssEvents .ss-ev-venue span {
+                display: block;
+                font-style: italic;
+                font-weight: 500;
+                font-size: 0.88em;
+                color: #8a6b4f;
+            }
+
+            #ssEvents .ss-ev-dir {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                margin-top: clamp(8px, 1.8vw, 14px);
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: clamp(9.5px, 2.27vw, 13px);
+                letter-spacing: 0.18em;
+                text-indent: 0.18em;
+                text-transform: uppercase;
+                color: #a67d2b;
+                text-decoration: none;
+                border-bottom: 1px solid rgba(166,125,43,0.35);
+                padding-bottom: 3px;
+                transition: border-color 0.3s ease, color 0.3s ease;
+            }
+
+            #ssEvents .ss-ev-dir:hover {
+                color: #8a6b4f;
+                border-bottom-color: rgba(138,107,79,0.7);
+            }
+
+            #ssEvents .ss-ev-dir svg {
+                width: 1em;
+                height: 1em;
+                flex: 0 0 auto;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 1.4;
+                margin-left: -3px;
+            }
+
+            /* ---- flipped card: details left, illustration right ---- */
+            #ssEvents .ss-ev-card--flip {
+                flex-direction: row-reverse;
+            }
+
+            #ssEvents .ss-ev-card--flip .ss-ev-info {
+                margin-left: clamp(6px, 3.5vw, 56px);
+                margin-right: auto;
+            }
+
+            @media screen and (max-width: 639px) {
+                #ssEvents { padding: 50px 14px 56px; }
+                #ssEvents .ss-ev-garland { width: calc(100% + 28px); margin: -50px -14px 32px; }
+                #ssEvents .ss-ev-l1 { font-size: 22.5px; margin-bottom: 6px; }
+                #ssEvents .ss-ev-l2 { font-size: 19.5px; letter-spacing: 0.16em; text-indent: 0.16em; }
+                #ssEvents .ss-ev-head { margin-bottom: 26px; }
+            }
+
+            @media screen and (max-width: 479px) {
+                #ssEvents { padding: 44px 14px 50px; }
+                #ssEvents .ss-ev-garland { margin: -44px -14px 26px; }
+                #ssEvents .ss-ev-card { gap: 10px; padding: 0; }
+                #ssEvents .ss-ev-art { flex-basis: 48%; }
+                #ssEvents .ss-ev-info { max-width: 52%; }
+                #ssEvents .ss-ev-name { letter-spacing: 0.06em; text-indent: 0.06em; }
+                #ssEvents .ss-ev-dir { letter-spacing: 0.12em; text-indent: 0.12em; }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                #ssEvents .ss-ev-card { opacity: 1; transform: none; }
+                #ssEvents .ss-ev-card.ss-in-view { animation: none; }
+            }

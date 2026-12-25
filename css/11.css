@@ -1,0 +1,303 @@
+#ssRsvp {
+                position: relative;
+                background: #f9f0e0;
+                padding: 58px 16px 70px;
+                overflow: hidden;
+            }
+
+            /* the envelope IS the section's frame — everything lives on its paper */
+            #ssRsvp .ss-rs-env {
+                position: relative;
+                width: min(520px, 92vw);
+                /* one unit = 1% of the envelope's width, so every size inside
+                   scales with the artwork and nothing drifts off the paper */
+                --u: calc(min(520px, 92vw) / 100);
+                aspect-ratio: 941 / 1998;
+                margin: 0 auto;
+                background: url('/image/envelope-tall.webp') center / contain no-repeat;
+            }
+
+            @supports not (aspect-ratio: 1 / 1) {
+                #ssRsvp .ss-rs-env { height: 0; padding-bottom: 212.3%; }
+            }
+
+            /* the writable area of the card, measured off the artwork */
+            #ssRsvp .ss-rs-sheet {
+                position: absolute;
+                left: 17%;
+                right: 17%;
+                top: 14.7%;
+                height: 59.7%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                text-align: center;
+            }
+
+            #ssRsvp .ss-rs-eyebrow {
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: calc(var(--u) * 2.7);
+                letter-spacing: 0.3em;
+                text-indent: 0.3em;
+                text-transform: uppercase;
+                color: #6e4a1e;
+                margin: 0 0 calc(var(--u) * 1.6);
+            }
+
+            #ssRsvp .ss-rs-title {
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-weight: 500;
+                font-size: calc(var(--u) * 9.4);
+                letter-spacing: 0.08em;
+                text-indent: 0.08em;
+                line-height: 1;
+                color: #7c4f1c;
+                margin: 0;
+            }
+
+            #ssRsvp .ss-rs-rule {
+                width: calc(var(--u) * 8);
+                height: 1px;
+                background: #c8ab6d;
+                opacity: 0.75;
+                margin: calc(var(--u) * 2) 0 calc(var(--u) * 1.8);
+            }
+
+            #ssRsvp .ss-rs-sub {
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-style: italic;
+                font-weight: 500;
+                font-size: calc(var(--u) * 4.1);
+                line-height: 1.35;
+                color: #4f3522;
+                margin: 0 0 calc(var(--u) * 2.6);
+            }
+
+            /* ---- the form, ruled like a written card ---- */
+            #ssRsvpForm {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: calc(var(--u) * 2.2);
+            }
+
+            #ssRsvp .ss-rs-field {
+                position: relative;
+                text-align: left;
+            }
+
+            #ssRsvp .ss-rs-label {
+                display: block;
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: calc(var(--u) * 2.6);
+                letter-spacing: 0.14em;
+                text-indent: 0.14em;
+                text-transform: uppercase;
+                color: #6e4a1e;
+                margin-bottom: calc(var(--u) * 1);
+            }
+
+            #ssRsvp input {
+                width: 100%;
+                padding: calc(var(--u) * 0.8) 0;
+                background: transparent;
+                border: 0;
+                border-bottom: 1px solid rgba(166,125,43,0.35);
+                border-radius: 0;
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-size: calc(var(--u) * 4.2);
+                color: #3f2c1d;
+                outline: none;
+                appearance: none;
+                -webkit-appearance: none;
+                transition: border-color 0.3s ease;
+            }
+
+            /* what the guest types: dark ink */
+            #ssRsvp input[type="text"] {
+                color: #1f140b;
+                -webkit-text-fill-color: #1f140b;
+                font-weight: 600;
+            }
+            #ssRsvp input::placeholder { color: rgba(63,44,29,0.6); -webkit-text-fill-color: rgba(63,44,29,0.6); font-weight: 500; }
+
+            #ssRsvp input:focus { border-bottom-color: rgba(166,125,43,0.85); }
+
+            /* ---- guest count: hidden until "Joyfully accept" ---- */
+            #ssRsvp .ss-rs-guests {
+                overflow: hidden;
+                max-height: 0;
+                opacity: 0;
+                margin-top: calc(var(--u) * -2.2);   /* absorbs the flex gap while closed */
+                transform: translateY(calc(var(--u) * -1));
+                pointer-events: none;
+                transition: max-height 0.55s cubic-bezier(0.22,0.61,0.36,1),
+                            opacity 0.5s ease,
+                            transform 0.55s cubic-bezier(0.22,0.61,0.36,1),
+                            margin-top 0.55s cubic-bezier(0.22,0.61,0.36,1);
+            }
+
+            #ssRsvp .ss-rs-guests.is-open {
+                max-height: calc(var(--u) * 16);
+                opacity: 1;
+                margin-top: 0;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            #ssRsvp .ss-rs-stepper {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: calc(var(--u) * 2);
+                border-bottom: 1px solid rgba(166,125,43,0.35);
+                padding: calc(var(--u) * 0.6) 0;
+            }
+
+            #ssRsvp .ss-rs-step {
+                width: calc(var(--u) * 7);
+                height: calc(var(--u) * 7);
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                background: transparent;
+                border: 1px solid rgba(166,125,43,0.4);
+                border-radius: 50%;
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-size: calc(var(--u) * 4.32);
+                line-height: 1;
+                color: #7c4f1c;
+                cursor: pointer;
+                transition: background 0.3s ease, border-color 0.3s ease, transform 0.15s ease, opacity 0.3s ease;
+            }
+
+            #ssRsvp .ss-rs-step:hover {
+                background: rgba(166,125,43,0.1);
+                border-color: rgba(166,125,43,0.75);
+            }
+
+            #ssRsvp .ss-rs-step:active { transform: scale(0.92); }
+
+            #ssRsvp .ss-rs-step[disabled] {
+                opacity: 0.3;
+                cursor: default;
+                pointer-events: none;
+            }
+
+            #ssRsvp .ss-rs-count {
+                flex: 1 1 auto;
+                text-align: center;
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-size: calc(var(--u) * 5.83);
+                line-height: 1;
+                color: #3f2c1d;
+            }
+
+            /* attending: two quiet pills */
+            #ssRsvp .ss-rs-choice {
+                display: flex;
+                gap: calc(var(--u) * 2);
+            }
+
+            #ssRsvp .ss-rs-choice label {
+                flex: 1 1 0;
+                padding: calc(var(--u) * 1.6) 0;
+                white-space: nowrap;
+                border: 1px solid rgba(166,125,43,0.3);
+                border-radius: calc(var(--u) * 4);
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: calc(var(--u) * 2.45);
+                letter-spacing: 0.03em;
+                text-indent: 0.03em;
+                text-transform: uppercase;
+                color: #4f3522;
+                text-align: center;
+                cursor: pointer;
+                transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+            }
+
+            #ssRsvp .ss-rs-choice input {
+                position: absolute;
+                opacity: 0;
+                pointer-events: none;
+                width: 0;
+                height: 0;
+            }
+
+            #ssRsvp .ss-rs-choice input:checked + label {
+                background: rgba(166,125,43,0.12);
+                border-color: rgba(166,125,43,0.75);
+                color: #7c4f1c;
+            }
+
+            #ssRsvp .ss-rs-send {
+                align-self: center;
+                margin-top: calc(var(--u) * 1.5);
+                padding: calc(var(--u) * 1.7) calc(var(--u) * 6);
+                background: transparent;
+                border: 1px solid rgba(166,125,43,0.5);
+                border-radius: calc(var(--u) * 5);
+                font-family: 'Marcellus', Georgia, serif;
+                font-size: calc(var(--u) * 2.7);
+                letter-spacing: 0.24em;
+                text-indent: 0.24em;
+                text-transform: uppercase;
+                color: #7c4f1c;
+                cursor: pointer;
+                transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+            }
+
+            #ssRsvp .ss-rs-send:hover {
+                background: rgba(166,125,43,0.1);
+                border-color: rgba(166,125,43,0.85);
+            }
+
+            /* ---- the thank-you that replaces the form ---- */
+            #ssRsvpDone {
+                display: none;
+                width: 100%;
+                animation: ssRsIn 0.9s cubic-bezier(0.22,0.61,0.36,1) both;
+            }
+
+            #ssRsvp.is-sent #ssRsvpForm { display: none; }
+            #ssRsvp.is-sent #ssRsvpDone { display: block; }
+
+            @keyframes ssRsIn {
+                from { opacity: 0; transform: translateY(12px); }
+                to   { opacity: 1; transform: translateY(0); }
+            }
+
+            #ssRsvpDone p {
+                font-family: 'Cormorant Garamond', Georgia, serif;
+                font-size: calc(var(--u) * 4.1);
+                line-height: 1.45;
+                color: #3f2c1d;
+                margin: 0;
+            }
+
+            #ssRsvpDone .ss-rs-sig {
+                display: block;
+                margin-top: calc(var(--u) * 2.4);
+                font-style: italic;
+                font-size: calc(var(--u) * 3.6);
+                color: #4f3522;
+            }
+
+            /* the whole card lifts in as it scrolls into view */
+            #ssRsvp .ss-rs-env {
+                opacity: 0;
+                transform: translateY(26px);
+            }
+
+            #ssRsvp.is-in .ss-rs-env {
+                animation: ssRsIn 1.3s cubic-bezier(0.22,0.61,0.36,1) forwards;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                #ssRsvp .ss-rs-env { opacity: 1; transform: none; }
+                #ssRsvp.is-in .ss-rs-env { animation: none; }
+                #ssRsvpDone { animation: none; }
+            }
