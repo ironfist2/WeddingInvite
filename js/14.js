@@ -8,8 +8,8 @@
                 /* the couple's favourite moments — photo + one line each.
                    Photos are /image/gallery-1 … gallery-4; edit the lines here. */
                 var PHOTOS = [
-                    { src: '/image/gallery-1.png', line: 'A twirl, a smile, and forever ahead' },
-                    { src: '/image/gallery-ordinary.jpeg', line: 'Our favourite kind of ordinary' },
+                    { src: 'image/gallery-1.png', line: 'A twirl, a smile, and forever ahead' },
+                    { src: 'image/gallery-ordinary.jpeg', line: 'Our favourite kind of ordinary' },
                 ];
                 var shown = 0;
                 var caption = document.getElementById('ssGalleryCaption');

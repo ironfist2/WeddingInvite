@@ -817,8 +817,8 @@
                 left: -82%;
                 width: 205%;
                 background: #f9f0e0;
-                -webkit-mask-image: url('/image/paper.webp');
-                        mask-image: url('/image/paper.webp');
+                -webkit-mask-image: url('../image/paper.webp');
+                    mask-image: url('../image/paper.webp');
                 -webkit-mask-repeat: no-repeat;
                         mask-repeat: no-repeat;
                 -webkit-mask-size: 100% 420px;
@@ -853,7 +853,7 @@
                 height: 840px;
                 /* ivory paper behind the mandap (in place of the dusk sky); the
                    scene sits 80px down so the names have open paper above it */
-                background: #f9f0e0 url('/image/hero/paper-ivory.webp') center top / cover no-repeat;
+                background: #f9f0e0 url('../image/hero/paper-ivory.webp') center top / cover no-repeat;
                 transform: translateX(-50%);
                 -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
                         mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);

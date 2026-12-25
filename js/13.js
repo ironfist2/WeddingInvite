@@ -6,9 +6,9 @@
                 if (!stage) return;
 
                 var EVENTS = [
-                    { name: 'Ring Ceremony', img: '/image/dc-carnival.webp', theme: 'All that glitters', palette: ['#002368', '#a28f03', '#006f55', '#f9f9f6'] },
-                    { name: 'Haldi', img: '/image/dc-haldi.webp', theme: 'Sunshine yellow', palette: ['#e8a800', '#f6cf45', '#fbe7a1', '#1f5a3a'] },
-                    { name: 'Wedding', img: '/image/dc-wedding.webp', theme: 'The royal ensemble', palette: ['#6e0f1f', '#a3122e', '#c8a24a', '#efe3c8'] },
+                    { name: 'Ring Ceremony', img: 'image/dc-carnival.webp', theme: 'All that glitters', palette: ['#002368', '#a28f03', '#006f55', '#f9f9f6'] },
+                    { name: 'Haldi', img: 'image/dc-haldi.webp', theme: 'Sunshine yellow', palette: ['#e8a800', '#f6cf45', '#fbe7a1', '#1f5a3a'] },
+                    { name: 'Wedding', img: 'image/dc-wedding.webp', theme: 'The royal ensemble', palette: ['#6e0f1f', '#a3122e', '#c8a24a', '#efe3c8'] },
                 ];
 
                 var N = EVENTS.length;

@@ -89,7 +89,7 @@
                                 min-width: 0;
                                 padding: 22px 6px 18px;
                                 /* a scrap of torn, deckle-edged paper (the gallery's photo-frame.webp) */
-                                background: url('/image/photo-frame.webp') center / 100% 100% no-repeat;
+                                background: url('../image/photo-frame.webp') center / 100% 100% no-repeat;
                                 filter: drop-shadow(0 6px 8px rgba(122, 90, 50, 0.22));
                                 text-align: center;
                                 opacity: 0;

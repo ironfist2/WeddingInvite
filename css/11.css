@@ -14,7 +14,7 @@
                 --u: calc(min(520px, 92vw) / 100);
                 aspect-ratio: 941 / 1998;
                 margin: 0 auto;
-                background: url('/image/envelope-tall.webp') center / contain no-repeat;
+                background: url('../image/envelope-tall.webp') center / contain no-repeat;
             }
 
             @supports not (aspect-ratio: 1 / 1) {

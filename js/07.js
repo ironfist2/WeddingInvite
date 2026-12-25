@@ -111,7 +111,7 @@
                     EXTRAS_TO:     82,
 
                     /* the flower shower on reveal — watercolour artwork, not emoji */
-                    PETAL_SRC:     '/image/petals.webp',
+                    PETAL_SRC:     'image/petals.webp',
                     PETAL_MIN:     8,
                     PETAL_MAX:     16,
 
