@@ -73,6 +73,15 @@
             });
             reverseOrder(invite);
 
+            var wishBlocks = invite.querySelectorAll('#ssWishes .ss-ws-block');
+            wishBlocks.forEach(function (block) {
+                var kicker = block.querySelector('.ss-x-kicker');
+                if (kicker && kicker.textContent.trim().toLowerCase() === 'awaiting to welcome') {
+                    var awaitingName = block.querySelector('.ss-x-body');
+                    if (awaitingName) awaitingName.textContent = 'Rajat, Ritika';
+                }
+            });
+
             document.open();
             document.write('<!doctype html>\n' + invite.documentElement.outerHTML);
             document.close();
