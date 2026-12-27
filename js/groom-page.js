@@ -76,11 +76,29 @@
             var wishBlocks = invite.querySelectorAll('#ssWishes .ss-ws-block');
             wishBlocks.forEach(function (block) {
                 var kicker = block.querySelector('.ss-x-kicker');
-                if (kicker && kicker.textContent.trim().toLowerCase() === 'awaiting to welcome') {
+                if (!kicker) return;
+
+                var kickerText = kicker.textContent.trim().toLowerCase();
+                if (kickerText === 'with best compliments from') {
+                    var followingOrn = block.nextElementSibling;
+                    block.remove();
+                    if (followingOrn && followingOrn.classList.contains('ss-ws-orn')) {
+                        followingOrn.remove();
+                    }
+                } else if (kickerText === 'awaiting to welcome') {
                     var awaitingName = block.querySelector('.ss-x-body');
                     if (awaitingName) awaitingName.textContent = 'Rajat, Ritika';
                 }
             });
+
+            var wishes = invite.querySelector('#ssWishes');
+            if (wishes) {
+                var wishesHead = wishes.querySelector('.ss-x-head');
+                if (wishesHead) wishesHead.remove();
+
+                var firstBlockOrn = wishes.querySelector(':scope > .ss-ws-orn');
+                if (firstBlockOrn) firstBlockOrn.remove();
+            }
 
             document.open();
             document.write('<!doctype html>\n' + invite.documentElement.outerHTML);
